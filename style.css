@@ -1,0 +1,463 @@
+/* ESTILOS GENERALES Y VARIABLES DE COLOR */
+:root {
+    --bg-main: #000000;      /* Fondo negro puro */
+    --bg-card: #0d0d0d;      /* Fondo de las tarjetas (negro muy sutil/carbón) */
+    --primary: #3b82f6;      /* Color de acento azul */
+    --primary-hover: #2563eb;
+    --text-white: #ffffff;   /* Texto blanco principal */
+    --text-gray: #a1a1aa;    /* Texto secundario claro */
+    --border: #27272a;       /* Bordes grises oscuros */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-white);
+    line-height: 1.6;
+    padding-top: 78px;
+}
+
+/* NAV BAR FIJA ARRIBA */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 8%;
+    background-color: rgba(0, 0, 0, 0.95);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    height: 45px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logo-img {
+    height: 100% !important;
+    width: auto !important;
+    max-height: 45px !important;
+    display: block;
+}
+
+.navbar nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    color: var(--text-white);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--primary);
+}
+
+/* EVITA QUE LA BARRA FIJA TAPE LOS TÍTULOS AL SALTAR A UNA SECCIÓN */
+section[id] {
+    scroll-margin-top: 85px;
+}
+
+/* HERO SECTION */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 85vh;
+    padding: 2rem 8%;
+    gap: 2rem;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-text p.player-name-meta {
+    text-transform: uppercase;
+    color: #000000;
+    font-size: clamp(3.8rem, 8.4vw, 6.8rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.5rem;
+    -webkit-text-stroke: 1px #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.badge {
+    background: #1e293b;
+    color: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.hero-text h1 {
+    font-size: 3.2rem;
+    margin: 1rem 0;
+    line-height: 1.2;
+}
+
+.highlight {
+    color: var(--primary);
+}
+
+.hero-text p {
+    color: var(--text-gray);
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.hero-text p.hero-question {
+    margin-bottom: 0.4rem;
+    color: var(--text-white);
+    font-weight: 500;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+}
+
+/* SECCIONES Y CONTENEDORES */
+.section {
+    padding: 5rem 8%;
+}
+
+.bg-alt {
+    background-color: #050505;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+#sobre-mi {
+    padding-bottom: 1.5rem;
+}
+
+#sobre-mi p {
+    margin-bottom: 1rem;
+}
+
+#servicios {
+    padding-top: 2.5rem;
+}
+
+h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-gray);
+    margin-bottom: 3rem;
+}
+
+/* TARJETAS Y GRID */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.session-two-col {
+    grid-template-columns: repeat(2, minmax(220px, max-content));
+    justify-content: center;
+    column-gap: 3rem;
+    row-gap: 0.75rem;
+}
+
+.session-two-col .subtitle {
+    margin-bottom: 0;
+    color: var(--primary);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.session-note {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--text-gray);
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-achievement {
+    text-align: center;
+}
+
+.trophy {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* BOTONES */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: var(--border);
+}
+
+.btn-nav {
+    background: var(--primary);
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+}
+
+.full-width {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+/* SERVICIOS Y TARJETA DESTACADA */
+.service-card {
+    position: relative;
+}
+
+.featured {
+    border: 2px solid var(--primary);
+}
+
+.popular-tag {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--primary);
+    color: white;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 1rem 0;
+}
+
+.price span {
+    font-size: 1rem;
+    color: var(--text-gray);
+}
+
+.service-card ul {
+    list-style: none;
+}
+
+.service-card li {
+    margin-bottom: 0.8rem;
+    color: var(--text-gray);
+}
+
+/* CONTACTO */
+.text-center {
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    padding: 0.8rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-gray);
+}
+
+/* =========================================
+   RESPONSIVO PARA TELÉFONOS Y TABLETS
+   ========================================= */
+@media (max-width: 768px) {
+    body {
+        padding-top: 105px;
+    }
+
+    section[id] {
+        scroll-margin-top: 110px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.85rem 5%;
+    }
+
+    .navbar nav {
+        width: 100%;
+    }
+
+    .navbar nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem 1.1rem;
+        font-size: 0.92rem;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        justify-content: center;
+        min-height: auto;
+        text-align: center;
+        padding: 2rem 5% 3rem;
+        gap: 2rem;
+    }
+
+    .hero-text p.player-name-meta {
+        font-size: clamp(2.5rem, 13vw, 4rem);
+        letter-spacing: 0.08em;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text p {
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-btns {
+        justify-content: center;
+    }
+
+    .hero-btns .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .hero-image img {
+        max-width: 280px;
+        width: 100%;
+    }
+
+    .section {
+        padding: 3.5rem 5%;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+    }
+
+    .grid-cards,
+    .session-two-col {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .session-two-col .subtitle {
+        font-size: 1.05rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+
+    .social-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
